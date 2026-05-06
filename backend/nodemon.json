@@ -1,0 +1,12 @@
+{
+  "watch": ["src"],
+  "ext": "ts,json",
+  "ignore": [
+    "src/**/*.spec.ts",
+    "logs/*",
+    "prisma/*.db",
+    "prisma/*.db-journal",
+    ".cache/*"
+  ],
+  "exec": "ts-node src/index.ts"
+}

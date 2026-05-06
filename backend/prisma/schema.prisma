@@ -1,0 +1,24 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model QueryHistory {
+  id                    Int      @id @default(autoincrement())
+  timestamp             DateTime @default(now())
+  prompt                String
+  winningProvider       String   @map("winning_provider")
+  winningText           String   @map("winning_text")
+  finalScore            Float    @map("final_score")
+  evidenceScore         Float    @map("evidence_score")
+  consensusScore        Float    @map("consensus_score")
+  sentimentScore        Float    @map("sentiment_score")
+  evidenceSnippetsJson  String   @map("evidence_snippets_json")
+  allCandidatesJson     String   @map("all_candidates_json")
+
+  @@map("query_history")
+}
